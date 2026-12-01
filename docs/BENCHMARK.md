@@ -1,0 +1,9 @@
+# Evaluation protocol v0.1
+## Hypotheses and baselines
+Compare no markdown, fixed time-to-cutoff markdown (predeclared schedule), and predictive policy. Use identical inventory, eligibility, cost assumptions, replenishment and random demand draws per scenario. Tune all policies only on training/validation scenarios; freeze configuration before test. Use >=100 held-out seeded scenarios across sparse demand, seasonality, shocks, elasticity and expiry distributions. Record generator assumptions; simulated demand response is not a real causal estimate.
+## Metrics
+Waste grams = eligible initial stock plus receipts minus sales minus ending eligible stock minus separately recorded transfers/recovery, reconciled against disposal events. Report expired/disposed mass separately. Relative reduction = (baseline waste - policy waste)/baseline waste; if baseline zero report absolute difference only. Contribution = sales revenue minus procurement and intervention/disposal costs under common accounting. Report paired differences, bootstrap intervals, per-scenario results, failure rates and forecast error/calibration. Targets: >=20% relative aggregate reduction vs fixed baseline, no aggregate contribution loss, zero invalid actions.
+## Reproducibility
+Manifest: code commit, data source/license/hash, split dates, seed, generator version, policy/model configuration, dependency versions, metrics and output hashes. No leakage from future sales or test labels. Include pessimistic and zero-elasticity sensitivity analysis; publish negative results. Real pilot metrics distinct from simulation and no claims of achieved impact until evidence exists.
+## Data
+Start with documented synthetic fixtures for engineering; seek licensed historical retail sales with expiry and markdown data. If unavailable, explicitly label modeled expiry and elasticity and avoid claiming empirical markdown effectiveness. No fabricated field results.
