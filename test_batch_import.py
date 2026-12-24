@@ -1,5 +1,6 @@
 import unittest
 from datetime import timezone
+from pathlib import Path
 
 from batch_import import MAX_BYTES, MAX_ROWS, parse_batches
 
@@ -9,7 +10,8 @@ ROW = "demo,batch-1,sku-1,2026-12-28T18:00:00Z,0,250\n"
 
 class BatchImportTests(unittest.TestCase):
     def test_imports_utc_batches_and_allows_same_batch_id_across_stores(self):
-        batches = parse_batches((HEADER + ROW + ROW.replace("demo,", "other,")).encode())
+        fixture = Path(__file__).with_name("fixtures") / "synthetic_batches.csv"
+        batches = parse_batches(fixture.read_bytes())
         self.assertEqual([batch.store_id for batch in batches], ["demo", "other"])
         self.assertEqual(batches[0].cutoff_utc.tzinfo, timezone.utc)
         self.assertEqual((batches[0].quantity, batches[0].unit_grams), (0, 250))
